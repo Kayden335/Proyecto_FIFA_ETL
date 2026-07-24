@@ -247,6 +247,25 @@ Toda la información se actualiza automáticamente después de ejecutar el ETL.
 
 ---
 
+## Documentación en Quarto
+
+La documentación del proyecto fue desarrollada utilizando Quarto.
+
+### Requisitos
+
+- Quarto instalado
+- Visual Studio Code (opcional)
+
+### Vista previa de la documentación
+
+Para visualizar la documentación:
+
+```bash
+quarto preview
+```
+
+---
+
 # 👨‍💻 Autor
 
 Proyecto desarrollado como parte de la asignatura de Inteligencia de Negocios.
