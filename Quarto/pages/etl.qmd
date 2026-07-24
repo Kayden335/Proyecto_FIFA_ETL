@@ -8,6 +8,12 @@ El proceso ETL permite extraer, transformar y cargar la información necesaria p
 
 ---
 
+# Flujo ETL
+
+![](../images/flujo_etl.png)
+
+---
+
 # Extract
 
 La etapa de extracción obtiene la información desde los datos históricos de la Copa Mundial de la FIFA.
