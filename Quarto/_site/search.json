@@ -1,0 +1,79 @@
+[
+  {
+    "objectID": "pages/kpis_dashboard.html",
+    "href": "pages/kpis_dashboard.html",
+    "title": "KPIs y Dashboard BI",
+    "section": "",
+    "text": "Indicadores KPI\nLos KPIs permiten transformar los datos históricos de la Copa Mundial de la FIFA en información útil para analizar el rendimiento de las selecciones.\n\n\n\nKPI 1: Ranking Histórico\nEste indicador agrupa la información por equipo considerando:\n\nVictorias.\nEmpates.\nDerrotas.\n\nPermite calcular el porcentaje histórico de victorias de cada selección.\n\n\n\nKPI 2: Eficiencia Ofensiva\nEste KPI analiza la capacidad ofensiva de los equipos.\nEl cálculo considera:\n\nTotal de goles anotados.\nNúmero total de partidos disputados.\n\n\n\n\nKPI 3: Evolución Histórica\nAnaliza la evolución del torneo a través de sus diferentes ediciones.\nConsidera:\n\nTotal de goles anotados.\nPromedio de goles por partido.\nNúmero de selecciones participantes.\n\n\n\n\nKPI 4: Índice de Rendimiento\nEste indicador calcula el rendimiento obtenido considerando los puntos logrados respecto al total de encuentros disputados.\n\n\n\nDashboard BI\nLos resultados obtenidos son presentados mediante un Dashboard BI desarrollado con R Shiny.\nEl dashboard permite:\n\nVisualización interactiva.\nFiltrado dinámico por año.\nSelección de información específica.\nExploración de resultados procesados.\n\n\n\n\nCaptura del Dashboard"
+  },
+  {
+    "objectID": "pages/conclusiones.html",
+    "href": "pages/conclusiones.html",
+    "title": "Conclusiones",
+    "section": "",
+    "text": "Conclusiones\nLa implementación de una arquitectura distribuida permitió separar las funciones operacionales y analíticas, protegiendo la base principal ante procesos de consulta intensivos.\n\nLa automatización mediante Apache Airflow permitió garantizar la actualización periódica de la información procesada, ejecutando el pipeline ETL de manera independiente.\n\nLa integración entre los procesos ETL, las bases de datos MySQL y el Dashboard BI desarrollado en R Shiny permitió construir una herramienta interactiva para analizar indicadores deportivos y facilitar la interpretación de resultados.\n\nEl uso de parámetros dinámicos permitió mayor flexibilidad en el cálculo de KPIs, evitando modificaciones constantes en el código fuente."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Proyecto FIFA",
+    "section": "",
+    "text": "Escuela Politécnica Nacional\nFacultad de Sistemas\nAsignatura: Sistemas Operativos\nParalelo: GR1SI\n\nGrefa Karen\nGuzman Vianca\nJami Alan\nMolina Sebastian\nPuetate Jorge\nPonce Alexander"
+  },
+  {
+    "objectID": "index.html#repositorio-github",
+    "href": "index.html#repositorio-github",
+    "title": "Proyecto FIFA",
+    "section": "Repositorio GitHub",
+    "text": "Repositorio GitHub"
+  },
+  {
+    "objectID": "pages/arquitectura.html",
+    "href": "pages/arquitectura.html",
+    "title": "Arquitectura del Sistema",
+    "section": "",
+    "text": "La solución implementada utiliza una arquitectura distribuida basada en dos servidores virtuales, diseñada para separar el almacenamiento operacional del procesamiento analítico.\nEsta separación permite proteger la base operacional y mejorar el rendimiento del análisis de información."
+  },
+  {
+    "objectID": "pages/arquitectura.html#base-de-datos",
+    "href": "pages/arquitectura.html#base-de-datos",
+    "title": "Arquitectura del Sistema",
+    "section": "Base de datos",
+    "text": "Base de datos\nSe utiliza MySQL con la base de datos:\ndb_fifa_negocio\nDentro de esta base se encuentra la tabla:\nfifa_dataset\nLa información almacenada representa la fuente principal utilizada para la generación de indicadores."
+  },
+  {
+    "objectID": "pages/arquitectura.html#extracción-de-información",
+    "href": "pages/arquitectura.html#extracción-de-información",
+    "title": "Arquitectura del Sistema",
+    "section": "Extracción de información",
+    "text": "Extracción de información\nEl script:\nextract.py\nrealiza la actualización e inserción de datos provenientes del archivo:\ndata/train.csv\npermitiendo mantener actualizada la información operacional."
+  },
+  {
+    "objectID": "pages/arquitectura.html#base-de-datos-de-parámetros",
+    "href": "pages/arquitectura.html#base-de-datos-de-parámetros",
+    "title": "Arquitectura del Sistema",
+    "section": "Base de datos de parámetros",
+    "text": "Base de datos de parámetros\nSe utiliza MySQL con la base:\ndb_fifa_parametros\nEsta contiene la tabla:\nparametros\ncon valores dinámicos como:\n\ntop_n\nmin_avg_goals\nyear_from\n\nEstos parámetros permiten modificar los criterios de análisis sin alterar el código fuente."
+  },
+  {
+    "objectID": "pages/arquitectura.html#almacenamiento-de-kpis",
+    "href": "pages/arquitectura.html#almacenamiento-de-kpis",
+    "title": "Arquitectura del Sistema",
+    "section": "Almacenamiento de KPIs",
+    "text": "Almacenamiento de KPIs\nLos resultados obtenidos mediante el proceso ETL son almacenados en:\n\nkpi_ranking\nkpi_ofensiva\nkpi_evolucion\nkpi_rendimiento"
+  },
+  {
+    "objectID": "pages/arquitectura.html#diagrama-de-arquitectura",
+    "href": "pages/arquitectura.html#diagrama-de-arquitectura",
+    "title": "Arquitectura del Sistema",
+    "section": "Diagrama de arquitectura",
+    "text": "Diagrama de arquitectura"
+  },
+  {
+    "objectID": "pages/etl.html",
+    "href": "pages/etl.html",
+    "title": "Proceso ETL y Automatización",
+    "section": "",
+    "text": "Proceso ETL\nEl proceso ETL permite extraer, transformar y cargar la información necesaria para generar los indicadores del proyecto.\n\n\n\nExtract\nLa etapa de extracción obtiene la información desde los datos históricos de la Copa Mundial de la FIFA.\nEl proceso es ejecutado mediante:\nextract.py\nEste módulo permite cargar y actualizar la información almacenada en la base operacional.\n\n\n\nTransform\nLa etapa de transformación procesa los datos obtenidos para calcular los indicadores requeridos.\nEl módulo:\ntransform.py\nincluye la función:\nobtener_parametros()\nla cual consulta dinámicamente los valores almacenados en:\ndb_fifa_parametros\nEsto permite controlar valores como:\n\nCantidad de equipos analizados.\nMínimo promedio de goles.\nRango de años.\n\n\n\n\nLoad\nLos resultados procesados son almacenados en tablas específicas para posteriormente ser utilizados por el Dashboard BI.\nLas tablas generadas son:\n\nkpi_ranking\nkpi_ofensiva\nkpi_evolucion\nkpi_rendimiento\n\n\n\n\nCapturas del proceso ETL:\n\n\n\n\n\nAutomatización con Apache Airflow\nEl pipeline ETL es automatizado mediante Apache Airflow.\nSe implementó el DAG:\nfifa_etl_dag.py\nEl DAG ejecuta el proceso principal:\netl/main.py\nutilizando un:\nBashOperator\nLa programación configurada es:\n@daily\npermitiendo ejecutar el proceso automáticamente."
+  }
+]

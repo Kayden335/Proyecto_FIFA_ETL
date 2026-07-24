@@ -1,0 +1,112 @@
+---
+title: "Arquitectura del Sistema"
+---
+
+La solución implementada utiliza una arquitectura distribuida basada en dos servidores virtuales, diseñada para separar el almacenamiento operacional del procesamiento analítico.
+
+Esta separación permite proteger la base operacional y mejorar el rendimiento del análisis de información.
+
+---
+
+# Servidor 1: Servidor Operacional
+
+El primer servidor tiene como objetivo almacenar la información base del sistema.
+
+## Base de datos
+
+Se utiliza MySQL con la base de datos:
+
+```
+db_fifa_negocio
+```
+
+Dentro de esta base se encuentra la tabla:
+
+```
+fifa_dataset
+```
+
+La información almacenada representa la fuente principal utilizada para la generación de indicadores.
+
+---
+
+## Extracción de información
+
+El script:
+
+```
+extract.py
+```
+
+realiza la actualización e inserción de datos provenientes del archivo:
+
+```
+data/train.csv
+```
+
+permitiendo mantener actualizada la información operacional.
+
+---
+
+# Servidor 2: Procesamiento y Automatización
+
+El segundo servidor está orientado al procesamiento analítico y almacenamiento de resultados.
+
+---
+
+## Base de datos de parámetros
+
+Se utiliza MySQL con la base:
+
+```
+db_fifa_parametros
+```
+
+Esta contiene la tabla:
+
+```
+parametros
+```
+
+con valores dinámicos como:
+
+- top_n
+- min_avg_goals
+- year_from
+
+Estos parámetros permiten modificar los criterios de análisis sin alterar el código fuente.
+
+---
+
+## Almacenamiento de KPIs
+
+Los resultados obtenidos mediante el proceso ETL son almacenados en:
+
+- `kpi_ranking`
+- `kpi_ofensiva`
+- `kpi_evolucion`
+- `kpi_rendimiento`
+
+---
+
+# Arquitectura General
+
+La comunicación del sistema sigue el flujo:
+
+```
+Datos FIFA
+    ↓
+Servidor Operacional
+    ↓
+Proceso ETL Python
+    ↓
+Servidor Analítico
+    ↓
+Dashboard BI
+```
+
+---
+
+## Diagrama de arquitectura
+
+![](../images/arquitectura.png)

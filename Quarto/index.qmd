@@ -1,0 +1,61 @@
+---
+title: "Proyecto FIFA"
+
+date: "2026-07-23"
+
+format:
+  html:
+    toc: true
+---
+
+# Información del Proyecto
+
+**Escuela Politécnica Nacional**
+
+**Facultad de Sistemas**
+
+**Asignatura:** Sistemas Operativos
+
+**Paralelo:** GR1SI
+
+- Grefa Karen
+- Guzman Vianca
+- Jami Alan
+- Molina Sebastian
+- Puetate Jorge
+- Ponce Alexander
+
+---
+
+# Introducción
+
+El proyecto trata de desarrollar una solución de BI usando datos historicos de los mundiales de la FIFA.
+La solución que se implemento es de una arquitectura distribuida compuesta con dos servidores virtuales, un proceso ETL desarrollado en Python, su automatización mediante Apache Airflow y un Dashboard BI interactivo desarrollado en R Shiny.
+Transformamos datos históricos en indicadores clave de rendimiento (KPIs) que permitan analizar el comportamiento de selecciones y equipos a través de diferentes ediciones del torneo.
+
+---
+
+# Objetivo General
+
+Desarrollar un BI compuesto por una arquitectura de dos servidores, automatizado mediante Apache Airflow y conectado a un Dashboard BI interactivo en Shiny, para transformar los datos históricos de la Copa Mundial de la FIFA en KPIs.
+
+---
+
+# Contexto del Proyecto
+
+El siguiente proyecto procesa información histórica de la Copa Mundial de la FIFA para obtener indicadores relacionados con:
+
+- Rendimiento histórico de selecciones.
+- Eficiencia ofensiva.
+- Evolución de resultados deportivos.
+- Índices de rendimiento.
+
+Permitiendo analizar el comportamiento de los equipos mediante información procesada y visualizaciones interactivas.
+
+---
+
+# Repositorio del Proyecto
+El código del proyecto esta disponible en:
+
+[Repositorio GitHub](https://github.com/Kayden335/Proyecto_FIFA_ETL)
+---

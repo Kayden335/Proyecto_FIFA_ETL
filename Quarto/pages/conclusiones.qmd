@@ -1,0 +1,18 @@
+---
+title: "Conclusiones"
+---
+
+
+La implementación de una arquitectura distribuida permitió separar las funciones operacionales y analíticas, protegiendo la base principal ante procesos de consulta intensivos.
+
+---
+
+La automatización mediante Apache Airflow permitió garantizar la actualización periódica de la información procesada, ejecutando el pipeline ETL de manera independiente.
+
+---
+
+La integración entre los procesos ETL, las bases de datos MySQL y el Dashboard BI desarrollado en R Shiny permitió construir una herramienta interactiva para analizar indicadores deportivos y facilitar la interpretación de resultados.
+
+---
+
+El uso de parámetros dinámicos permitió mayor flexibilidad en el cálculo de KPIs, evitando modificaciones constantes en el código fuente.

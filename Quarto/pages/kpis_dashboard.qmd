@@ -1,0 +1,68 @@
+---
+title: "KPIs y Dashboard BI"
+---
+
+# Indicadores KPI
+
+Los KPIs permiten transformar los datos históricos de la Copa Mundial de la FIFA en información útil para analizar el rendimiento de las selecciones.
+
+---
+
+# KPI 1: Ranking Histórico
+
+Este indicador agrupa la información por equipo considerando:
+
+- Victorias.
+- Empates.
+- Derrotas.
+
+Permite calcular el porcentaje histórico de victorias de cada selección.
+
+---
+
+# KPI 2: Eficiencia Ofensiva
+
+Este KPI analiza la capacidad ofensiva de los equipos.
+
+El cálculo considera:
+
+- Total de goles anotados.
+- Número total de partidos disputados.
+
+---
+
+# KPI 3: Evolución Histórica
+
+Analiza la evolución del torneo a través de sus diferentes ediciones.
+
+Considera:
+
+- Total de goles anotados.
+- Promedio de goles por partido.
+- Número de selecciones participantes.
+
+---
+
+# KPI 4: Índice de Rendimiento
+
+Este indicador calcula el rendimiento obtenido considerando los puntos logrados respecto al total de encuentros disputados.
+
+---
+
+# Dashboard BI
+
+Los resultados obtenidos son presentados mediante un Dashboard BI desarrollado con R Shiny.
+
+El dashboard permite:
+
+- Visualización interactiva.
+- Filtrado dinámico por año.
+- Selección de información específica.
+- Exploración de resultados procesados.
+
+---
+
+# Captura del Dashboard
+
+![](../images/dashboard.png)
+

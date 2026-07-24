@@ -1,0 +1,108 @@
+---
+title: "Proceso ETL y Automatización"
+---
+
+# Proceso ETL
+
+El proceso ETL permite extraer, transformar y cargar la información necesaria para generar los indicadores del proyecto.
+
+---
+
+# Extract
+
+La etapa de extracción obtiene la información desde los datos históricos de la Copa Mundial de la FIFA.
+
+El proceso es ejecutado mediante:
+
+```
+extract.py
+```
+
+Este módulo permite cargar y actualizar la información almacenada en la base operacional.
+
+---
+
+# Transform
+
+La etapa de transformación procesa los datos obtenidos para calcular los indicadores requeridos.
+
+El módulo:
+
+```
+transform.py
+```
+
+incluye la función:
+
+```
+obtener_parametros()
+```
+
+la cual consulta dinámicamente los valores almacenados en:
+
+```
+db_fifa_parametros
+```
+
+Esto permite controlar valores como:
+
+- Cantidad de equipos analizados.
+- Mínimo promedio de goles.
+- Rango de años.
+
+---
+
+# Load
+
+Los resultados procesados son almacenados en tablas específicas para posteriormente ser utilizados por el Dashboard BI.
+
+Las tablas generadas son:
+
+- kpi_ranking
+- kpi_ofensiva
+- kpi_evolucion
+- kpi_rendimiento
+
+---
+
+# Capturas del proceso ETL:
+
+![](../images/proceso_etl.png)
+
+![](../images/proceso_etl1.png)
+
+---
+
+# Automatización con Apache Airflow
+
+El pipeline ETL es automatizado mediante Apache Airflow.
+
+Se implementó el DAG:
+
+```
+fifa_etl_dag.py
+```
+
+El DAG ejecuta el proceso principal:
+
+```
+etl/main.py
+```
+
+utilizando un:
+
+```
+BashOperator
+```
+
+La programación configurada es:
+
+```
+@daily
+```
+
+permitiendo ejecutar el proceso automáticamente.
+
+![](../images/airflow_dag1.png)
+
+![](../images/airflow_dag2.png)
